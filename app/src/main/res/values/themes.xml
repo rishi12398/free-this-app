@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.FreeThisApp" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+    </style>
+    <color name="window">#F7F7F9</color>
+    <color name="launcher_bg">#5B4CF0</color>
+</resources>
