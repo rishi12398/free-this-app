@@ -314,7 +314,7 @@ fun GroupsScreen(vm: ExpensesViewModel, onBack: () -> Unit, onOpen: (SavedGroup)
         LazyColumn(contentPadding = PaddingValues(bottom = 96.dp)) {
             item {
                 MutedText(
-                    "A group collects entries by tag or category, like “Goa trip” for #goa. Totals show on the overview.",
+                    "A group is a saved filter, like “Goa trip” for #goa. Pick tags, categories or both; with both, an entry needs one of each. Totals show on the overview.",
                     Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                 )
             }

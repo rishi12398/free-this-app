@@ -94,7 +94,7 @@ data class Rule(
     val createdAt: Long = 0,
 )
 
-/** A saved filter, e.g. "Goa trip" = tag goa. Matches when any listed category or tag matches. */
+/** A saved filter, e.g. "Goa trip" = tag goa. With both set, an entry needs one of each. */
 @Serializable
 data class SavedGroup(
     val id: String,

@@ -59,9 +59,11 @@ data class ExpenseFilter(
     }
 }
 
-/** A group matches when any of its categories or tags is on the entry. */
+/**
+ * A group is a saved filter, so it matches exactly what the list shows when the group is opened:
+ * one of its categories (if any are set) and one of its tags (if any are set).
+ */
 fun SavedGroup.matches(e: Expense): Boolean {
-    if (e.deleted || e.hidden) return false
     if (categoryIds.isEmpty() && tags.isEmpty()) return false
-    return e.categories.any { it.categoryId in categoryIds } || e.tags.any { it in tags }
+    return ExpenseFilter.forGroup(this).matches(e)
 }

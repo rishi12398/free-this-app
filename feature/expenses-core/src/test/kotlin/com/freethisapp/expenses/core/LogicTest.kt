@@ -7,6 +7,7 @@ import com.freethisapp.expenses.core.logic.Rules
 import com.freethisapp.expenses.core.logic.Splits
 import com.freethisapp.expenses.core.logic.Stats
 import com.freethisapp.expenses.core.logic.UserNames
+import com.freethisapp.expenses.core.logic.matches
 import com.freethisapp.expenses.core.model.CategoryShare
 import com.freethisapp.expenses.core.model.EntryType
 import com.freethisapp.expenses.core.model.Expense
@@ -97,6 +98,16 @@ class LogicTest {
         assertTrue(ExpenseFilter(tags = setOf("goa")).matches(e))
         assertTrue(!ExpenseFilter(categoryIds = setOf("rent")).matches(e))
         assertTrue(!ExpenseFilter(users = setOf("mom")).matches(e))
+    }
+
+    @Test fun groupsMatchLikeTheirFilter() {
+        val goa = com.freethisapp.expenses.core.model.SavedGroup("g", "Goa", categoryIds = setOf("food"), tags = setOf("goa"))
+        val foodInGoa = expense("1", 100, tags = setOf("goa"))
+        val foodAtHome = expense("2", 100)
+        val travelToGoa = expense("3", 100, category = "travel", tags = setOf("goa"))
+        val list = listOf(foodInGoa, foodAtHome, travelToGoa)
+        assertEquals(listOf("1"), list.filter { goa.matches(it) }.map { it.id })
+        assertEquals(list.filter { goa.matches(it) }, list.filter(ExpenseFilter.forGroup(goa)::matches))
     }
 
     @Test fun rulesAndCorrections() {

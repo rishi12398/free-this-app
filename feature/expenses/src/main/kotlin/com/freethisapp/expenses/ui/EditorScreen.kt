@@ -120,6 +120,7 @@ private class Draft(me: String) {
     var customSplit by mutableStateOf(false)
     val userAmounts = mutableStateMapOf<String, String>()
     var tags by mutableStateOf(setOf<String>())
+    var ruleTags by mutableStateOf(setOf<String>()) // tags a rule added, replaced as the merchant changes
     var refundOf by mutableStateOf<String?>(null)
     var receipt by mutableStateOf<String?>(null)
 
@@ -304,7 +305,9 @@ fun EditorScreen(
                     if (!draft.categoryPicked && !draft.splitCategories) {
                         val match = Rules.match(v, d.rules)
                         draft.categoryId = match?.categoryId
-                        if (match != null) draft.tags = draft.tags + match.tags
+                        val newRuleTags = match?.tags.orEmpty()
+                        draft.tags = draft.tags - draft.ruleTags + newRuleTags
+                        draft.ruleTags = newRuleTags
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
