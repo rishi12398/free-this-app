@@ -116,7 +116,7 @@ fun SyncScreen(vm: ExpensesViewModel, onBack: () -> Unit) {
                         }
                     }
                     is SyncStatus.Done -> {
-                        Result(
+                        Outcome(
                             ok = true,
                             title = "Synced with ${s.result.peer.userName}",
                             body = "Sent ${s.result.sent} and got ${s.result.received} updated ${if (s.result.received == 1) "entry" else "entries"}.",
