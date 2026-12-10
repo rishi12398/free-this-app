@@ -20,7 +20,7 @@ class AppProfile(context: Context) {
     var userName: String? by mutableStateOf(prefs.getString(KEY_USER, null))
         private set
 
-    fun setUserName(name: String) {
+    fun chooseUserName(name: String) {
         prefs.edit().putString(KEY_USER, name).apply()
         userName = name
     }

@@ -23,7 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Rule
+import androidx.compose.material.icons.rounded.Rule
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -77,7 +77,7 @@ fun ManageScreen(vm: ExpensesViewModel, onBack: () -> Unit, onNavigate: (String)
     LazyColumn(Modifier.fillMaxSize()) {
         item { TopBar("Manage", onBack = onBack) }
         item { NavRow(Icons.Rounded.Category, "Categories", "${d.categories.size} categories") { onNavigate(Routes.CATEGORIES) } }
-        item { NavRow(Icons.AutoMirrored.Rounded.Rule, "Rules", "${d.rules.size} auto-categorise rules") { onNavigate(Routes.RULES) } }
+        item { NavRow(Icons.Rounded.Rule, "Rules", "${d.rules.size} auto-categorise rules") { onNavigate(Routes.RULES) } }
         item { NavRow(Icons.Rounded.Folder, "Groups", "Saved tag and category filters") { onNavigate(Routes.GROUPS) } }
         item { NavRow(Icons.Rounded.Groups, "Family members", "${d.members.size} people") { onNavigate(Routes.MEMBERS) } }
         item { NavRow(Icons.Rounded.Sync, "Sync with family", "Over your home Wi-Fi") { onNavigate(Routes.SYNC) } }

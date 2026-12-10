@@ -128,7 +128,7 @@ fun SyncScreen(vm: ExpensesViewModel, onBack: () -> Unit) {
                         }
                     }
                     is SyncStatus.Failed -> {
-                        Result(ok = false, title = "Sync didn't finish", body = s.message)
+                        Outcome(ok = false, title = "Sync didn't finish", body = s.message)
                         Button(onClick = sync::reset, Modifier.fillMaxWidth().height(52.dp), shape = MaterialTheme.shapes.small) { Text("Try again") }
                     }
                 }
@@ -147,7 +147,7 @@ private fun Busy(text: String) {
 }
 
 @Composable
-private fun Result(ok: Boolean, title: String, body: String) {
+private fun Outcome(ok: Boolean, title: String, body: String) {
     Column(Modifier.fillMaxWidth().padding(vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         IconBadge(
             if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline,

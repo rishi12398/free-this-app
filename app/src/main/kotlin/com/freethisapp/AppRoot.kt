@@ -53,7 +53,7 @@ fun AppRoot() {
     val profile = AppProfile.get(LocalContext.current)
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         AnimatedContent(profile.userName == null, transitionSpec = { Motion.tabSwitch() }, label = "root") { needsName ->
-            if (needsName) Onboarding(onDone = profile::setUserName) else Shell(profile.userName.orEmpty())
+            if (needsName) Onboarding(onDone = profile::chooseUserName) else Shell(profile.userName.orEmpty())
         }
     }
 }
